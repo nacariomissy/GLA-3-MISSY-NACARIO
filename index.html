@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Connect Three</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="game">
+        <h1>Connect <span>Three</span></h1>
+        <p class="subtitle">Line up three discs in a row, column, or diagonal to win!</p>
+
+        <!-- ===== Setup screen: players choose a name and a color ===== -->
+        <section id="setup" class="setup">
+            <div class="players">
+                <div class="player-setup">
+                    <h2>Player 1</h2>
+                    <input id="name1" type="text" value="Player 1" maxlength="12" aria-label="Player 1 name">
+                    <div id="swatches1" class="swatches"></div>
+                </div>
+                <div class="player-setup">
+                    <h2>Player 2</h2>
+                    <input id="name2" type="text" value="Player 2" maxlength="12" aria-label="Player 2 name">
+                    <div id="swatches2" class="swatches"></div>
+                </div>
+            </div>
+            <button id="startBtn" class="btn btn-primary" type="button">Start Game</button>
+        </section>
+
+        <!---------Game screen ------------>
+        <section id="game" class="play hidden">
+            <div class="scoreboard">
+                <div id="card1" class="score-card">
+                    <div class="score-name"><span id="dot1" class="dot"></span><span id="label1">Player 1</span></div>
+                    <div id="score1" class="score-value">0</div>
+                </div>
+                <div class="score-card draws">
+                    <div class="score-name">Draws</div>
+                    <div id="scoreDraws" class="score-value">0</div>
+                </div>
+                <div id="card2" class="score-card">
+                    <div class="score-name"><span id="dot2" class="dot"></span><span id="label2">Player 2</span></div>
+                    <div id="score2" class="score-value">0</div>
+                </div>
+            </div>
+
+            <p id="status" class="status" aria-live="polite"></p>
+
+            <!-- The 3 x 6 grid is built by script.js -->
+            <div id="board" class="board"></div>
+
+            <div class="controls">
+                <button id="restartBtn" class="btn btn-primary" type="button">Restart</button>
+                <button id="changePlayersBtn" class="btn btn-secondary" type="button">Change Players</button>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
